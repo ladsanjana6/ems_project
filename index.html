@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Managment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <h2>Employee Managment System</h2> 
+   <table id="employeeTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Dept</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+   </table>
+
+<div class="total" id="totalSalary">Total Salary: 0</div>
+
+<div class="formcontainer">
+    <h3>Add New Employee</h3>
+    <input type="number" id="empid" placeholder="ID">
+    <input type="text" id="empname" placeholder="Name">
+    <input type="text" id="empdept" placeholder="Dept">
+    <input type="number" id="empsalary" placeholder="Salary">
+    <button onclick="addemployee()">Add</button>
+</div>
+
+<script>
+    let Employee = [
+        {id: 1, name: "johan", dept:"IT", salary:3000},
+        {id: 2, name:"Roy", dept:"HR", salary:2000},
+        {id: 3, name:"Ram", dept:"Finance", salary:5000},
+    ];
+
+    function renderTable(){
+        const tbody = document.querySelector("#employeeTable tbody");
+        tbody.innerHTML = "";
+        Employee.forEach((emp, index) => {
+            tbody.innerHTML += `
+              <tr>
+                <td>${emp.id}</td>
+                <td>${emp.name}</td>
+                <td>${emp.dept}</td>
+                <td>${emp.salary}</td>
+                <td>
+                    <button onclick="editemployee(${index})">Edit</button>
+                    <button onclick="deleteemployee(${index})">Delete</button>
+                </td>
+              </tr>
+            `;
+        });
+        updateTotalSalary();
+    }
+
+    function addemployee(){
+        const id = document.getElementById("empid").value;
+        const name = document.getElementById("empname").value;
+        const dept = document.getElementById("empdept").value;
+        const salary = parseFloat(document.getElementById("empsalary").value);
+
+        if(id && name && dept && salary){
+            Employee.push({id: Number(id), name, dept, salary});
+            clearform();
+            renderTable();
+        } else {
+            alert("Please fill all details");
+        }
+    }
+
+    function deleteemployee(index){
+        Employee.splice(index,1);
+        renderTable();
+    }
+
+    function editemployee(index){
+        const emp = Employee[index];
+        document.getElementById("empid").value = emp.id;
+        document.getElementById("empname").value = emp.name;
+        document.getElementById("empdept").value = emp.dept;
+        document.getElementById("empsalary").value = emp.salary;
+        deleteemployee(index);
+    }
+
+    function updateTotalSalary(){
+        const total = Employee.reduce((sum,emp) => sum + emp.salary, 0);
+        document.getElementById("totalSalary").textContent = `Total Salary: ${total}`;
+    }
+
+    function clearform(){
+        document.getElementById("empid").value = "";
+        document.getElementById("empname").value = "";
+        document.getElementById("empdept").value = "";
+        document.getElementById("empsalary").value = "";
+    }
+
+    renderTable();
+</script>
+</body>
+</html>
